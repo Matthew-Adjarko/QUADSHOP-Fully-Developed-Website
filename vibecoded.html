@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuadShop - Collections</title>
+
+    <link rel="stylesheet" href="vibecoded.css">
+    <link rel="icon" type="image/png" href="../QuadShop logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- html2pdf -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="main-header">
+    <h1>Quad<span>Shop</span></h1>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Riders</a></li>
+    </ul>
+
+    <div class="cart-icon" onclick="toggleCart()">
+        🛒 Cart <span id="cart-count">0</span>
+    </div>
+</header>
+
+<!-- ================= CATEGORY HERO ================= -->
+<h2 class="category-title">Explore our categories of clothes</h2>
+
+<div class="image-container">
+
+    <div class="image-box">
+        <img src="images/women.jpg" class="women-image">
+        <p class="name">Women's Clothes</p>
+        <a href="#women-clothes"><button class="buy-btn">Explore</button></a>
+    </div>
+
+    <div class="image-box">
+        <img src="images/men.jpg" class="men-image">
+        <p class="name">Men's Clothes</p>
+        <a href="#men-clothes"><button class="buy-btn">Explore</button></a>
+    </div>
+
+    <div class="image-box">
+        <img src="images/kid.png" class="kid-image">
+        <p class="name">Kid's Clothes</p>
+        <a href="#kid"><button class="buy-btn">Explore</button></a>
+    </div>
+
+</div>
+
+<!-- ================= CART SIDEBAR ================= -->
+<aside id="cart-sidebar" class="cart-sidebar">
+
+    <h2>Your Cart</h2>
+
+    <div id="cart-items"></div>
+
+    <div class="cart-buttons">
+    <button class="checkout-btn" onclick="openCheckout()">
+        Checkout
+    </button>
+
+    <button class="clear-btn" onclick="clearCart()">
+        Clear Cart
+    </button>
+
+    <button onclick="toggleCart()">
+        Close Cart
+    </button>
+</div>
+
+</aside>
+
+<!-- ================= CHECKOUT MODAL ================= -->
+<div id="checkoutModal" class="checkout-modal">
+
+    <div class="checkout-content">
+
+        <span class="close-modal" onclick="closeCheckout()">&times;</span>
+
+        <h2>Order Summary</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+
+            <tbody id="checkoutBody"></tbody>
+        </table>
+
+        <h3 id="checkoutTotal"></h3>
+
+        <button class="download-btn" onclick="downloadReceipt()">
+            Download Receipt
+        </button>
+
+    </div>
+</div>
+
+<!-- ================= HIDDEN RECEIPT TEMPLATE ================= -->
+<div id="receipt-template">
+
+    <div class="receipt">
+
+        <div class="receipt-header">
+            <h1>Quad<span>Shop</span></h1>
+            <h2>Order Receipt</h2>
+
+            <p id="receipt-number"></p>
+            <p id="receipt-date"></p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+
+            <tbody id="receipt-body"></tbody>
+        </table>
+
+        <div class="receipt-total">
+            <h2 id="receipt-total"></h2>
+        </div>
+
+        <div class="receipt-status">
+            ✔ Order Confirmed
+        </div>
+
+        <p class="receipt-footer-text">
+            This is a computer-generated receipt. No signature is required.
+        </p>
+
+    </div>
+</div>
+
+<!-- ================= MAIN CONTENT ================= -->
+<main>
+
+    <section id="women-clothes">
+        <h2 class="section-title">Women's <span>Collection</span></h2>
+        <div id="women-grid" class="product-grid"></div>
+    </section>
+
+    <section id="men-clothes">
+        <h2 class="section-title">Men's <span>Collection</span></h2>
+        <div id="men-grid" class="product-grid"></div>
+    </section>
+
+    <section id="kid">
+        <h2 class="section-title">Kid's <span>Collection</span></h2>
+        <div id="kids-grid" class="product-grid"></div>
+    </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    <p>© 2026 QuadShop. All Rights Reserved.</p>
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+<script src="vibecoded.js"></script>
+
+</body>
+</html>
